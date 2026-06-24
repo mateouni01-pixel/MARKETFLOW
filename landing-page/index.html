@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="MarketFlow — Facturación electrónica y control de inventario para supermercados. POS rápido, reportes en tiempo real y gestión de proveedores.">
+    <title>MarketFlow | Facturación e Inventario para Supermercados</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="site-header" id="inicio">
+        <nav class="nav container" aria-label="Navegación principal">
+            <a href="#inicio" class="nav__logo">
+                <span class="nav__logo-icon" aria-hidden="true">MF</span>
+                MarketFlow
+            </a>
+            <button class="nav__toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav__links" id="navLinks">
+                <li><a href="#solucion">Solución</a></li>
+                <li><a href="#features">Funciones</a></li>
+                <li><a href="#pricing">Planes</a></li>
+                <li><a href="#testimonios">Clientes</a></li>
+                <li><a href="#contacto" class="nav__cta">Prueba gratis</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Hero -->
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="hero__bg-pattern" aria-hidden="true"></div>
+            <div class="container hero__grid">
+                <div class="hero__content">
+                    <p class="hero__badge">SaaS para supermercados en Latinoamérica</p>
+                    <h1 id="hero-title">Factura en segundos. Controla tu inventario sin estrés.</h1>
+                    <p class="hero__subtitle">
+                        MarketFlow unifica tu punto de venta, stock y reportes en una sola plataforma.
+                        Menos filas en caja, cero sorpresas en el almacén y decisiones basadas en datos reales.
+                    </p>
+                    <div class="hero__actions">
+                        <a href="#contacto" class="btn btn--primary">Inicia tu prueba gratis</a>
+                        <a href="#features" class="btn btn--ghost">Ver funcionalidades</a>
+                    </div>
+                    <ul class="hero__stats" aria-label="Métricas destacadas">
+                        <li><strong>+500</strong> facturas/min</li>
+                        <li><strong>99.9%</strong> uptime</li>
+                        <li><strong>−40%</strong> errores de stock</li>
+                    </ul>
+                </div>
+                <div class="hero__visual" aria-hidden="true">
+                    <div class="mockup">
+                        <div class="mockup__bar">
+                            <span></span><span></span><span></span>
+                            <em>MarketFlow POS — Caja 03</em>
+                        </div>
+                        <div class="mockup__body">
+                            <div class="mockup__sidebar">
+                                <div class="mockup__nav-item mockup__nav-item--active"></div>
+                                <div class="mockup__nav-item"></div>
+                                <div class="mockup__nav-item"></div>
+                                <div class="mockup__nav-item"></div>
+                            </div>
+                            <div class="mockup__main">
+                                <div class="mockup__search"></div>
+                                <div class="mockup__products">
+                                    <div class="mockup__product"></div>
+                                    <div class="mockup__product"></div>
+                                    <div class="mockup__product"></div>
+                                    <div class="mockup__product"></div>
+                                </div>
+                                <div class="mockup__ticket">
+                                    <div class="mockup__line"></div>
+                                    <div class="mockup__line mockup__line--short"></div>
+                                    <div class="mockup__total">$ 127.450</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Problema / Solución -->
+        <section class="problem-solution" id="solucion" aria-labelledby="solucion-title">
+            <div class="container">
+                <header class="section-header">
+                    <span class="section-label">Problema y solución</span>
+                    <h2 id="solucion-title">Tu supermercado merece operar sin fricciones</h2>
+                </header>
+                <div class="ps-grid">
+                    <article class="ps-card ps-card--pain">
+                        <div class="ps-card__icon" aria-hidden="true">
+                            <img src="https://images.unsplash.com/photo-1604719312566-8912e9227c6a?w=400&h=280&fit=crop&q=80" alt="" loading="lazy" width="400" height="280">
+                        </div>
+                        <h3>Los dolores del día a día</h3>
+                        <ul>
+                            <li>Filas largas por lentitud en caja y fallos del POS</li>
+                            <li>Quiebres de stock y productos vencidos sin alerta</li>
+                            <li>Inventarios manuales que no cuadran con las ventas</li>
+                            <li>Reportes dispersos en hojas de cálculo</li>
+                        </ul>
+                    </article>
+                    <article class="ps-card ps-card--solution">
+                        <div class="ps-card__icon" aria-hidden="true">
+                            <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=400&h=280&fit=crop&q=80" alt="" loading="lazy" width="400" height="280">
+                        </div>
+                        <h3>Cómo MarketFlow lo resuelve</h3>
+                        <ul>
+                            <li>Facturación POS ultrarrápida con lector de código de barras</li>
+                            <li>Stock actualizado en tiempo real en todas las sucursales</li>
+                            <li>Alertas automáticas de mínimos y vencimientos</li>
+                            <li>Dashboard con ventas, márgenes y rotación al instante</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features -->
+        <section class="features" id="features" aria-labelledby="features-title">
+            <div class="container">
+                <header class="section-header section-header--center">
+                    <span class="section-label">Funcionalidades</span>
+                    <h2 id="features-title">Todo lo que tu equipo necesita en un solo lugar</h2>
+                </header>
+                <div class="features__grid">
+                    <article class="feature-card">
+                        <div class="feature-card__img">
+                            <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=480&h=320&fit=crop&q=80" alt="Terminal de punto de venta en supermercado" loading="lazy" width="480" height="320">
+                        </div>
+                        <h3>Facturación POS</h3>
+                        <p>Emite facturas electrónicas, tickets y notas de crédito desde cualquier caja con interfaz táctil optimizada.</p>
+                    </article>
+                    <article class="feature-card">
+                        <div class="feature-card__img">
+                            <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=480&h=320&fit=crop&q=80" alt="Almacén con estanterías organizadas" loading="lazy" width="480" height="320">
+                        </div>
+                        <h3>Inventario en tiempo real</h3>
+                        <p>Sincroniza entradas, salidas y mermas. Cada venta descuenta stock automáticamente en tu bodega.</p>
+                    </article>
+                    <article class="feature-card">
+                        <div class="feature-card__img">
+                            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=480&h=320&fit=crop&q=80" alt="Gráficos de reportes de ventas en pantalla" loading="lazy" width="480" height="320">
+                        </div>
+                        <h3>Reportes de ventas</h3>
+                        <p>Analiza ticket promedio, productos estrella y horarios pico con exportación a PDF y Excel.</p>
+                    </article>
+                    <article class="feature-card">
+                        <div class="feature-card__img">
+                            <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=480&h=320&fit=crop&q=80" alt="Reunión de gestión con proveedores" loading="lazy" width="480" height="320">
+                        </div>
+                        <h3>Gestión de proveedores</h3>
+                        <p>Registra órdenes de compra, historial de precios y pagos pendientes desde un módulo centralizado.</p>
+                    </article>
+                    <article class="feature-card">
+                        <div class="feature-card__img">
+                            <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?w=480&h=320&fit=crop&q=80" alt="Múltiples sucursales conectadas" loading="lazy" width="480" height="320">
+                        </div>
+                        <h3>Multi-sucursal</h3>
+                        <p>Administra varias tiendas con roles por usuario: cajero, bodeguero, gerente y contador.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing -->
+        <section class="pricing" id="pricing" aria-labelledby="pricing-title">
+            <div class="container">
+                <header class="section-header section-header--center">
+                    <span class="section-label">Planes y precios</span>
+                    <h2 id="pricing-title">Elige el plan que se adapta a tu operación</h2>
+                </header>
+                <div class="pricing__table-wrapper">
+                    <table class="pricing__table">
+                        <caption class="sr-only">Comparativa de planes MarketFlow</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Característica</th>
+                                <th scope="col">Pequeño Supermercado</th>
+                                <th scope="col">Cadena de Tiendas</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">Precio mensual</th>
+                                <td><span class="price">$49</span> USD</td>
+                                <td><span class="price">$199</span> USD</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Puntos de venta (cajas)</th>
+                                <td>Hasta 3</td>
+                                <td>Ilimitados</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Usuarios</th>
+                                <td>5</td>
+                                <td>Ilimitados</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Sucursales</th>
+                                <td>1</td>
+                                <td>Hasta 20</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Facturación electrónica</th>
+                                <td><span class="check" aria-label="Incluido">✓</span></td>
+                                <td><span class="check" aria-label="Incluido">✓</span></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Control de inventario</th>
+                                <td><span class="check" aria-label="Incluido">✓</span></td>
+                                <td><span class="check" aria-label="Incluido">✓</span></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Reportes avanzados</th>
+                                <td>Básicos</td>
+                                <td><span class="check" aria-label="Incluido">✓</span></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">API e integraciones</th>
+                                <td>—</td>
+                                <td><span class="check" aria-label="Incluido">✓</span></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Soporte</th>
+                                <td>Email</td>
+                                <td>Prioritario 24/7</td>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td></td>
+                                <td><a href="#contacto" class="btn btn--outline">Empezar ahora</a></td>
+                                <td><a href="#contacto" class="btn btn--primary">Solicitar demo</a></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Prueba Social -->
+        <section class="social-proof" id="testimonios" aria-labelledby="testimonios-title">
+            <div class="container">
+                <header class="section-header section-header--center">
+                    <span class="section-label">Prueba social</span>
+                    <h2 id="testimonios-title">Supermercados que ya confían en MarketFlow</h2>
+                </header>
+                <div class="metrics" aria-label="Métricas de éxito">
+                    <div class="metric">
+                        <span class="metric__value">+500</span>
+                        <span class="metric__label">facturas emitidas por minuto</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric__value">1.200+</span>
+                        <span class="metric__label">supermercados activos</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric__value">4.8/5</span>
+                        <span class="metric__label">satisfacción promedio</span>
+                    </div>
+                </div>
+                <div class="testimonials">
+                    <blockquote class="testimonial">
+                        <p>"Redujimos las filas en un 35% el primer mes. El inventario ya no nos toma todo el domingo."</p>
+                        <footer>
+                            <cite>María González</cite>
+                            <span>Gerente — Super Ahorro, Medellín</span>
+                        </footer>
+                    </blockquote>
+                    <blockquote class="testimonial">
+                        <p>"Pasamos de tres sistemas distintos a uno solo. Los reportes de ventas nos cambiaron la forma de comprar."</p>
+                        <footer>
+                            <cite>Carlos Méndez</cite>
+                            <span>Director — Cadena El Vecino, 8 sucursales</span>
+                        </footer>
+                    </blockquote>
+                    <blockquote class="testimonial">
+                        <p>"La facturación electrónica cumple normativa y el equipo de caja la aprendió en una tarde."</p>
+                        <footer>
+                            <cite>Ana Lucía Ríos</cite>
+                            <span>Contadora — MiniMarket Central</span>
+                        </footer>
+                    </blockquote>
+                </div>
+            </div>
+        </section>
+
+        <!-- Formulario + Footer -->
+        <section class="contact" id="contacto" aria-labelledby="contacto-title">
+            <div class="container contact__grid">
+                <div class="contact__info">
+                    <span class="section-label">Comienza hoy</span>
+                    <h2 id="contacto-title">Solicita tu prueba gratuita de 14 días</h2>
+                    <p>Sin tarjeta de crédito. Configuración guiada y migración de datos incluida en el plan Cadena.</p>
+                </div>
+                <form class="contact__form" id="leadForm" novalidate>
+                    <div class="form-group">
+                        <label for="nombre">Nombre completo <span aria-hidden="true">*</span></label>
+                        <input type="text" id="nombre" name="nombre" required autocomplete="name" placeholder="Ej. Juan Pérez">
+                        <span class="form-error" id="error-nombre" role="alert"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Correo electrónico <span aria-hidden="true">*</span></label>
+                        <input type="email" id="email" name="email" required autocomplete="email" placeholder="tu@supermercado.com">
+                        <span class="form-error" id="error-email" role="alert"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="supermercado">Nombre del supermercado <span aria-hidden="true">*</span></label>
+                        <input type="text" id="supermercado" name="supermercado" required placeholder="Ej. Supermercado La Esquina">
+                        <span class="form-error" id="error-supermercado" role="alert"></span>
+                    </div>
+                    <button type="submit" class="btn btn--primary btn--full">Enviar solicitud</button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer__grid">
+            <div class="footer__brand">
+                <a href="#inicio" class="nav__logo">
+                    <span class="nav__logo-icon" aria-hidden="true">MF</span>
+                    MarketFlow
+                </a>
+                <p>Facturación e inventario inteligente para el retail alimentario.</p>
+            </div>
+            <nav class="footer__links" aria-label="Enlaces legales">
+                <a href="#">Términos y condiciones</a>
+                <a href="#">Política de privacidad</a>
+                <a href="#">Política de cookies</a>
+                <a href="#">Aviso legal</a>
+            </nav>
+            <p class="footer__copy">&copy; 2026 MarketFlow SaaS. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Modal de agradecimiento -->
+    <div class="modal" id="thankYouModal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+        <div class="modal__backdrop" id="modalBackdrop"></div>
+        <div class="modal__content">
+            <button class="modal__close" id="modalClose" aria-label="Cerrar">&times;</button>
+            <div class="modal__image" aria-hidden="true">
+                <svg viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Registro exitoso">
+                    <circle cx="60" cy="60" r="56" fill="#e6f5f3" stroke="#0d9488" stroke-width="2"/>
+                    <path d="M35 62 L52 79 L85 44" fill="none" stroke="#0d9488" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <h2 id="modal-title">¡Gracias por registrarte!</h2>
+            <p>Hemos recibido tu solicitud. Un asesor de MarketFlow se pondrá en contacto contigo en las próximas 24 horas para activar tu prueba gratuita.</p>
+            <button type="button" class="btn btn--primary" id="modalOk">Entendido</button>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

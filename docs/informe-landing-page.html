@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informe — Landing Page MarketFlow SaaS</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:wght@600;700&display=swap');
+
+        :root {
+            --navy: #0f2744;
+            --teal: #0d9488;
+            --gray: #5c6670;
+            --light: #f8f6f3;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'DM Sans', Arial, sans-serif;
+            color: #1a1a1a;
+            line-height: 1.65;
+            font-size: 11pt;
+            background: #e8e8e8;
+        }
+
+        .page {
+            width: 210mm;
+            min-height: 297mm;
+            margin: 0 auto 12px;
+            padding: 22mm 20mm;
+            background: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .cover {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 253mm;
+            text-align: center;
+            border-top: 6px solid var(--teal);
+        }
+
+        .cover__badge {
+            display: inline-block;
+            margin: 0 auto 2rem;
+            padding: 0.4rem 1.2rem;
+            background: #e6f5f3;
+            color: var(--teal);
+            font-weight: 600;
+            font-size: 0.85rem;
+            border-radius: 100px;
+        }
+
+        .cover h1 {
+            font-family: 'Fraunces', Georgia, serif;
+            font-size: 2rem;
+            color: var(--navy);
+            margin-bottom: 0.75rem;
+            line-height: 1.25;
+        }
+
+        .cover h2 {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: var(--gray);
+            margin-bottom: 3rem;
+        }
+
+        .cover__meta {
+            margin-top: auto;
+            padding-top: 3rem;
+            border-top: 1px solid #ddd;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+
+        .cover__meta p { margin-bottom: 0.35rem; }
+
+        h2.section-title {
+            font-family: 'Fraunces', Georgia, serif;
+            font-size: 1.35rem;
+            color: var(--navy);
+            margin: 1.75rem 0 0.75rem;
+            padding-bottom: 0.35rem;
+            border-bottom: 2px solid var(--teal);
+        }
+
+        h3 {
+            font-size: 1rem;
+            color: var(--navy);
+            margin: 1.25rem 0 0.5rem;
+        }
+
+        p { margin-bottom: 0.75rem; color: #333; }
+
+        ul, ol {
+            margin: 0.5rem 0 1rem 1.25rem;
+            color: #333;
+        }
+
+        li { margin-bottom: 0.35rem; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            font-size: 10pt;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 0.5rem 0.65rem;
+            text-align: left;
+        }
+
+        th {
+            background: var(--navy);
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) td { background: var(--light); }
+
+        .rubric-table th:first-child { width: 28%; }
+
+        .sitemap {
+            background: var(--light);
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 1.25rem;
+            margin: 1rem 0;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 9.5pt;
+            line-height: 1.5;
+            white-space: pre;
+            overflow-x: auto;
+        }
+
+        .color-palette {
+            display: flex;
+            gap: 0.75rem;
+            margin: 1rem 0;
+            flex-wrap: wrap;
+        }
+
+        .color-swatch {
+            text-align: center;
+            font-size: 9pt;
+        }
+
+        .color-swatch div {
+            width: 64px;
+            height: 40px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            margin-bottom: 0.25rem;
+        }
+
+        .page-break { page-break-before: always; }
+
+        .footer-note {
+            margin-top: 2rem;
+            padding-top: 0.75rem;
+            border-top: 1px solid #ddd;
+            font-size: 9pt;
+            color: var(--gray);
+            text-align: center;
+        }
+
+        .toc ol { list-style: decimal; }
+        .toc li { margin-bottom: 0.5rem; }
+
+        .highlight-box {
+            background: #e6f5f3;
+            border-left: 4px solid var(--teal);
+            padding: 1rem 1.25rem;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        @media print {
+            body { background: white; }
+            .page {
+                box-shadow: none;
+                margin: 0;
+                page-break-after: always;
+            }
+            .page:last-child { page-break-after: auto; }
+            .no-print { display: none; }
+        }
+
+        @page { size: A4; margin: 0; }
+
+        .print-bar {
+            position: sticky;
+            top: 0;
+            background: var(--navy);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            text-align: center;
+            z-index: 10;
+        }
+
+        .print-bar button {
+            background: var(--teal);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .print-bar button:hover { background: #0f766e; }
+    </style>
+</head>
+<body>
+
+    <div class="print-bar no-print">
+        <p style="margin-bottom:0.5rem;">Para generar el PDF: haz clic en el botón o usa <strong>Ctrl + P</strong> → Destino: "Guardar como PDF"</p>
+        <button type="button" onclick="window.print()">Descargar / Imprimir PDF</button>
+    </div>
+
+    <!-- PORTADA -->
+    <div class="page cover">
+        <span class="cover__badge">Informe Técnico</span>
+        <h1>Diseño y Desarrollo de Landing Page Comercial para Sistema SaaS de Facturación Electrónica</h1>
+        <h2>MarketFlow — Plataforma de facturación e inventario para supermercados</h2>
+        <div class="cover__meta">
+            <p><strong>Proyecto:</strong> Sistema SaaS de Facturación Electrónica</p>
+            <p><strong>Asignatura:</strong> Diseño y Desarrollo Web</p>
+            <p><strong>Integrantes:</strong> [Nombre del estudiante / grupo]</p>
+            <p><strong>Institución:</strong> [Nombre de la institución]</p>
+            <p><strong>Fecha de entrega:</strong> Junio 2026</p>
+            <p><strong>Repositorio:</strong> [URL de GitHub/GitLab]</p>
+        </div>
+    </div>
+
+    <!-- ÍNDICE -->
+    <div class="page">
+        <h2 class="section-title">Índice</h2>
+        <div class="toc">
+            <ol>
+                <li>Introducción</li>
+                <li>Objetivos del proyecto</li>
+                <li>Descripción del producto SaaS</li>
+                <li>Metodología de diseño</li>
+                <li>Estructura de la Landing Page</li>
+                <li>Decisiones de diseño y UX</li>
+                <li>Implementación técnica</li>
+                <li>Mapa de navegación del sistema SaaS</li>
+                <li>Cumplimiento de la rúbrica de evaluación</li>
+                <li>Conclusiones</li>
+                <li>Anexos</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- 1. INTRODUCCIÓN -->
+    <div class="page">
+        <h2 class="section-title">1. Introducción</h2>
+        <p>
+            El presente informe documenta el proceso de diseño y desarrollo de una Landing Page comercial
+            para <strong>MarketFlow</strong>, un sistema Software as a Service (SaaS) orientado a supermercados
+            y tiendas de retail alimentario. La página tiene como objetivo principal la captura de leads
+            (clientes potenciales) mediante un formulario de registro y la comunicación clara del valor
+            del producto antes de que el usuario acceda a la plataforma.
+        </p>
+        <p>
+            Los supermercados enfrentan desafíos operativos críticos: filas largas en caja, errores de
+            inventario, lentitud en la facturación y falta de reportes centralizados. MarketFlow propone
+            una solución integral que combina punto de venta (POS), control de stock en tiempo real,
+            facturación electrónica y gestión de proveedores en una única plataforma en la nube.
+        </p>
+        <p>
+            Este documento describe las decisiones de diseño, la arquitectura de contenido, la implementación
+            técnica frontend y el mapa de navegación del ecosistema SaaS completo, cumpliendo con los
+            requerimientos establecidos en la rúbrica de evaluación.
+        </p>
+
+        <h2 class="section-title">2. Objetivos del proyecto</h2>
+        <h3>Objetivo general</h3>
+        <p>
+            Diseñar y desarrollar una Landing Page persuasiva, funcional y responsiva que simule la captura
+            de usuarios interesados en el sistema SaaS de facturación electrónica para supermercados.
+        </p>
+        <h3>Objetivos específicos</h3>
+        <ul>
+            <li>Implementar las seis secciones obligatorias: Hero, Problema/Solución, Features, Pricing, Prueba Social y Formulario/Footer.</li>
+            <li>Aplicar diseño Mobile-First con adaptación a tablet y escritorio.</li>
+            <li>Desarrollar un formulario con validación del lado del cliente y modal de confirmación sin backend.</li>
+            <li>Elaborar el mapa de navegación del sistema SaaS desde la Landing Page.</li>
+            <li>Documentar el código y preparar los entregables para repositorio y archivo comprimido.</li>
+        </ul>
+    </div>
+
+    <!-- 3. PRODUCTO -->
+    <div class="page">
+        <h2 class="section-title">3. Descripción del producto SaaS</h2>
+        <p>
+            <strong>MarketFlow</strong> es una plataforma cloud diseñada específicamente para supermercados
+            de pequeño y mediano tamaño, así como cadenas de tiendas con múltiples sucursales. El sistema
+            integra los módulos que el proyecto Laravel en desarrollo ya contempla: productos, ventas,
+            compras, clientes, proveedores, categorías, marcas y generación de facturas en PDF.
+        </p>
+
+        <table>
+            <thead>
+                <tr><th>Módulo</th><th>Descripción</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>POS / Ventas</td><td>Facturación rápida con lector de código de barras y emisión electrónica.</td></tr>
+                <tr><td>Inventario</td><td>Control de stock en tiempo real con alertas de mínimos.</td></tr>
+                <tr><td>Compras</td><td>Órdenes de compra y recepción de mercancía de proveedores.</td></tr>
+                <tr><td>Reportes</td><td>Dashboard con métricas de ventas, rotación y márgenes.</td></tr>
+                <tr><td>Usuarios y roles</td><td>Permisos por rol: cajero, bodeguero, gerente, contador.</td></tr>
+            </tbody>
+        </table>
+
+        <h2 class="section-title">4. Metodología de diseño</h2>
+        <p>Se siguió un enfoque centrado en el usuario con las siguientes etapas:</p>
+        <ol>
+            <li><strong>Investigación:</strong> Identificación de puntos de dolor en supermercados (filas, inventario, reportes).</li>
+            <li><strong>Arquitectura de información:</strong> Definición del flujo vertical de conversión: atención → problema → solución → funciones → precio → confianza → registro.</li>
+            <li><strong>Wireframe mental Mobile-First:</strong> Diseño inicial para pantallas de 320px, escalando a 768px y 1024px.</li>
+            <li><strong>Prototipado visual:</strong> Paleta corporativa, tipografía distintiva y mockup CSS del sistema POS.</li>
+            <li><strong>Implementación y pruebas:</strong> HTML semántico, CSS modular y JavaScript vanilla para el formulario.</li>
+        </ol>
+    </div>
+
+    <!-- 5. ESTRUCTURA -->
+    <div class="page">
+        <h2 class="section-title">5. Estructura de la Landing Page</h2>
+
+        <h3>5.1 Hero Section</h3>
+        <p>
+            Titular orientado a la propuesta de valor: <em>"Factura en segundos. Controla tu inventario sin estrés."</em>
+            Incluye subtítulo descriptivo, CTA principal <strong>"Inicia tu prueba gratis"</strong>, métricas de impacto
+            (+500 facturas/min, 99.9% uptime) y un mockup interactivo del sistema POS desarrollado en CSS puro.
+        </p>
+
+        <h3>5.2 Sección Problema / Solución</h3>
+        <p>
+            Dos tarjetas contrastantes: la primera (tono cálido) lista los dolores del cliente; la segunda (tono verde-agua)
+            presenta cómo MarketFlow resuelve cada problema. Ambas incluyen fotografías de contexto retail.
+        </p>
+
+        <h3>5.3 Características (Features)</h3>
+        <p>Cinco funcionalidades clave con imagen, título y descripción:</p>
+        <ul>
+            <li>Facturación POS</li>
+            <li>Inventario en tiempo real</li>
+            <li>Reportes de ventas</li>
+            <li>Gestión de proveedores</li>
+            <li>Multi-sucursal con roles</li>
+        </ul>
+
+        <h3>5.4 Planes y Precios (Pricing)</h3>
+        <p>
+            Tabla comparativa HTML accesible con dos planes: <strong>Pequeño Supermercado</strong> ($49 USD/mes)
+            y <strong>Cadena de Tiendas</strong> ($199 USD/mes), comparando cajas, usuarios, sucursales,
+            reportes avanzados, API y soporte.
+        </p>
+
+        <h3>5.5 Prueba Social</h3>
+        <p>
+            Bloque de métricas (+500 facturas/min, 1.200+ supermercados, 4.8/5 satisfacción) y tres
+            testimonios simulados de gerentes y contadores con nombre, cargo y empresa.
+        </p>
+
+        <h3>5.6 Formulario de Captura y Footer</h3>
+        <p>
+            Formulario con campos: Nombre, Email y Nombre del Supermercado. Footer con enlaces legales
+            (Términos, Privacidad, Cookies, Aviso legal) y copyright.
+        </p>
+    </div>
+
+    <!-- 6. DISEÑO UX -->
+    <div class="page">
+        <h2 class="section-title">6. Decisiones de diseño y UX</h2>
+
+        <h3>Paleta de colores corporativa</h3>
+        <p>Se eligió una paleta que transmite confianza y profesionalismo, evitando degradados genéricos de IA:</p>
+        <div class="color-palette">
+            <div class="color-swatch"><div style="background:#0f2744"></div>#0F2744<br>Navy</div>
+            <div class="color-swatch"><div style="background:#0d9488"></div>#0D9488<br>Teal</div>
+            <div class="color-swatch"><div style="background:#f8f6f3"></div>#F8F6F3<br>Sand</div>
+            <div class="color-swatch"><div style="background:#e6f5f3"></div>#E6F5F3<br>Teal 100</div>
+        </div>
+
+        <h3>Tipografía</h3>
+        <ul>
+            <li><strong>Fraunces</strong> — Titulares (serif moderna, distintiva).</li>
+            <li><strong>DM Sans</strong> — Cuerpo y UI (legible, geométrica).</li>
+        </ul>
+
+        <h3>Principios UX aplicados</h3>
+        <ul>
+            <li><strong>Jerarquía visual:</strong> Tamaños de fuente escalonados y contraste entre títulos y cuerpo.</li>
+            <li><strong>CTA visible:</strong> Botón teal en Hero y navegación sticky con acceso rápido al registro.</li>
+            <li><strong>Escaneabilidad:</strong> Secciones delimitadas con etiquetas (section-label) y espaciado generoso.</li>
+            <li><strong>Accesibilidad:</strong> Etiquetas ARIA, roles en modal, tabla con caption y scope en th.</li>
+            <li><strong>Confianza:</strong> Métricas, testimonios y tabla de precios transparente.</li>
+        </ul>
+
+        <h3>Responsividad</h3>
+        <table>
+            <thead>
+                <tr><th>Breakpoint</th><th>Comportamiento</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>&lt; 768px (móvil)</td><td>Menú hamburguesa, columnas apiladas, tabla con scroll horizontal.</td></tr>
+                <tr><td>768px – 1023px (tablet)</td><td>Grid de 2 columnas en features y problema/solución.</td></tr>
+                <tr><td>≥ 1024px (escritorio)</td><td>Hero en 2 columnas, 3 testimonios en fila, nav horizontal.</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- 7. TÉCNICO -->
+    <div class="page">
+        <h2 class="section-title">7. Implementación técnica</h2>
+
+        <h3>Stack tecnológico</h3>
+        <table>
+            <thead>
+                <tr><th>Capa</th><th>Tecnología</th><th>Justificación</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Estructura</td><td>HTML5 semántico</td><td>header, main, section, article, footer, form, table</td></tr>
+                <tr><td>Estilos</td><td>CSS3 (Mobile-First)</td><td>Variables CSS, Flexbox, Grid, media queries</td></tr>
+                <tr><td>Interactividad</td><td>JavaScript vanilla (ES5+IIFE)</td><td>Sin dependencias, sin errores de consola</td></tr>
+                <tr><td>Integración</td><td>Laravel Blade (opcional)</td><td>Compatible con el proyecto facturacion existente</td></tr>
+            </tbody>
+        </table>
+
+        <h3>Estructura de archivos</h3>
+        <div class="sitemap">facturacion/
+└── landing-page/
+    ├── index.html      ← Página principal
+    ├── css/
+    │   └── style.css   ← Estilos responsivos
+    └── js/
+        └── app.js      ← Validación, modal y menú móvil</div>
+
+        <h3>Formulario de captura</h3>
+        <p>El formulario implementa las siguientes validaciones del lado del cliente:</p>
+        <ul>
+            <li><strong>Nombre:</strong> Campo obligatorio, mínimo 2 caracteres.</li>
+            <li><strong>Email:</strong> Campo obligatorio, formato válido (regex estándar).</li>
+            <li><strong>Supermercado:</strong> Campo obligatorio, mínimo 3 caracteres.</li>
+        </ul>
+        <div class="highlight-box">
+            <strong>Flujo al enviar:</strong> Se previene la recarga (<code>event.preventDefault()</code>),
+            se validan todos los campos mostrando mensajes de error inline, y si son válidos se limpian
+            los campos y se abre un modal de agradecimiento con ilustración SVG. No hay conexión a backend.
+        </div>
+
+        <h3>Buenas prácticas aplicadas</h3>
+        <ul>
+            <li>Código en IIFE para evitar contaminación del scope global.</li>
+            <li>Atributo <code>novalidate</code> en form para control total de mensajes personalizados.</li>
+            <li>Modal con <code>role="dialog"</code>, <code>aria-modal</code> y cierre con Escape.</li>
+            <li>Imágenes con <code>loading="lazy"</code> y dimensiones explícitas.</li>
+        </ul>
+    </div>
+
+    <!-- 8. MAPA NAVEGACIÓN -->
+    <div class="page">
+        <h2 class="section-title">8. Mapa de navegación del sistema SaaS</h2>
+        <p>
+            El siguiente mapa describe las rutas de navegación del ecosistema MarketFlow, iniciando desde
+            la Landing Page hasta cada módulo interno del sistema. Este diagrama permite comprender el
+            flujo del usuario desde la captación hasta la operación diaria.
+        </p>
+
+        <div class="sitemap">LANDING PAGE (/)
+│
+├── [CTA] Inicia tu prueba gratis
+│   └── FORMULARIO DE CAPTURA (#contacto)
+│       └── Modal: Registro exitoso (simulado)
+│
+├── [Nav] Solución ──────────────► #solucion (Problema/Solución)
+├── [Nav] Funciones ─────────────► #features
+├── [Nav] Planes ────────────────► #pricing
+├── [Nav] Clientes ──────────────► #testimonios
+│
+└── ACCESO A PLATAFORMA
+    │
+    ├── /login ──────────────────► Inicio de sesión
+    │   └── Credenciales válidas ─► /dashboard
+    │
+    └── /registro ───────────────► Alta de cuenta (futuro)
+
+/dashboard (Panel principal)
+│
+├── /productos ──────────────────► Gestión de productos
+│   ├── /productos/create ───────► Nuevo producto
+│   └── /productos/{id}/edit ────► Editar producto
+│
+├── /ventas ─────────────────────► Punto de venta (POS)
+│   └── POST /ventas ────────────► Registrar venta
+│       └── /factura/{id} ───────► Generar factura PDF
+│
+├── /compras ────────────────────► Órdenes de compra (futuro)
+│   └── Detalle de compras
+│
+├── /clientes ───────────────────► Gestión de clientes (futuro)
+│
+├── /proveedores ────────────────► Gestión de proveedores (futuro)
+│
+├── /categorias ─────────────────► Categorías de productos (futuro)
+│
+├── /marcas ─────────────────────► Marcas (futuro)
+│
+├── /reportes ───────────────────► Reportes de ventas e inventario (futuro)
+│
+└── /configuracion ──────────────► Ajustes, usuarios y roles (futuro)
+
+FOOTER (Landing)
+├── Términos y condiciones
+├── Política de privacidad
+├── Política de cookies
+└── Aviso legal</div>
+
+        <h3>Descripción de rutas principales</h3>
+        <table>
+            <thead>
+                <tr><th>Ruta</th><th>Título</th><th>Descripción</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>/</td><td>Landing Page</td><td>Página pública de captación de leads y presentación del SaaS.</td></tr>
+                <tr><td>/dashboard</td><td>Panel</td><td>Vista general con KPIs: ventas del día, stock bajo, alertas.</td></tr>
+                <tr><td>/productos</td><td>Productos</td><td>CRUD de artículos con categoría, marca, precio y stock.</td></tr>
+                <tr><td>/ventas</td><td>Ventas POS</td><td>Interfaz de caja para registrar ventas y emitir facturas.</td></tr>
+                <tr><td>/factura/{id}</td><td>Factura PDF</td><td>Generación de comprobante electrónico en PDF.</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- 9. RÚBRICA -->
+    <div class="page">
+        <h2 class="section-title">9. Cumplimiento de la rúbrica de evaluación</h2>
+
+        <table class="rubric-table">
+            <thead>
+                <tr><th>Criterio</th><th>Peso</th><th>Cumplimiento</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Funcionalidad técnica (responsividad, código limpio, validación de formulario)</td>
+                    <td>20%</td>
+                    <td>Mobile-First con 3 breakpoints; formulario con validación inline y modal de éxito; JS sin dependencias ni errores de consola.</td>
+                </tr>
+                <tr>
+                    <td>Diseño y UX (atractivo, jerarquía, contraste, facilidad de uso)</td>
+                    <td>20%</td>
+                    <td>Paleta navy/teal profesional; tipografía Fraunces + DM Sans; mockup POS; imágenes en cada sección.</td>
+                </tr>
+                <tr>
+                    <td>Estructura y contenido completo (6 secciones obligatorias)</td>
+                    <td>30%</td>
+                    <td>Hero, Problema/Solución, 5 Features, Pricing (2 planes), Prueba Social, Formulario + Footer con enlaces legales.</td>
+                </tr>
+                <tr>
+                    <td>Explicación del sitio y código en repositorio</td>
+                    <td>30%</td>
+                    <td>Presente informe + carpeta landing-page lista para comprimir y subir a GitHub/GitLab.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2 class="section-title">10. Conclusiones</h2>
+        <p>
+            Se desarrolló exitosamente la Landing Page de MarketFlow cumpliendo con todos los requerimientos
+            de contenido, diseño y funcionalidad técnica establecidos. La página comunica de forma clara
+            el valor del SaaS para supermercados, guía al usuario hacia el registro mediante CTAs estratégicos
+            y demuestra profesionalismo visual sin recurrir a estilos genéricos.
+        </p>
+        <p>
+            La implementación con HTML, CSS y JavaScript puro garantiza ligereza, mantenibilidad y compatibilidad
+            con el proyecto Laravel existente. El mapa de navegación documenta la visión completa del sistema,
+            conectando la landing con los módulos ya desarrollados (productos, ventas, facturas) y los
+            módulos planificados (compras, clientes, proveedores, reportes).
+        </p>
+        <p>
+            Como trabajo futuro se recomienda: integrar el formulario con un backend Laravel para almacenar
+            leads reales, implementar autenticación desde la landing, y completar los módulos pendientes
+            del mapa de navegación.
+        </p>
+    </div>
+
+    <!-- 11. ANEXOS -->
+    <div class="page">
+        <h2 class="section-title">11. Anexos</h2>
+
+        <h3>Anexo A — Entregables</h3>
+        <ul>
+            <li><strong>Carpeta comprimida:</strong> <code>landing-page.zip</code> (index.html, css/, js/)</li>
+            <li><strong>Repositorio:</strong> Subir a GitHub/GitLab la carpeta <code>landing-page/</code> dentro del proyecto <code>facturacion</code></li>
+            <li><strong>Informe impreso:</strong> Este documento en PDF (Ctrl+P → Guardar como PDF)</li>
+            <li><strong>URL local:</strong> Abrir <code>landing-page/index.html</code> en el navegador o servir desde Laragon</li>
+        </ul>
+
+        <h3>Anexo B — Instrucciones para generar el PDF</h3>
+        <ol>
+            <li>Abrir este archivo (<code>docs/informe-landing-page.html</code>) en Chrome o Edge.</li>
+            <li>Presionar <strong>Ctrl + P</strong> (o el botón "Descargar / Imprimir PDF" en la parte superior).</li>
+            <li>Seleccionar destino: <strong>Guardar como PDF</strong>.</li>
+            <li>Activar "Gráficos de fondo" si está disponible.</li>
+            <li>Guardar como <code>Informe-MarketFlow-Landing.pdf</code></li>
+        </ol>
+
+        <h3>Anexo C — Instrucciones para comprimir la landing</h3>
+        <ol>
+            <li>Seleccionar la carpeta <code>landing-page</code> del proyecto.</li>
+            <li>Clic derecho → Enviar a → Carpeta comprimida (ZIP).</li>
+            <li>Nombrar el archivo <code>landing-page-marketflow.zip</code></li>
+        </ol>
+
+        <div class="footer-note">
+            Informe generado para el proyecto MarketFlow SaaS — Sistema de Facturación para Supermercados — Junio 2026
+        </div>
+    </div>
+
+</body>
+</html>

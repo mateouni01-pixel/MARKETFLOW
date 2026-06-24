@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avance Backend — Facturación SaaS</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Fraunces:wght@600;700&display=swap');
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'DM Sans', Arial, sans-serif;
+            background: #0b1220;
+            color: #f8fafc;
+            overflow: hidden;
+        }
+
+        .deck { height: 100vh; position: relative; }
+
+        .slide {
+            display: none;
+            height: 100vh;
+            padding: 3rem 4rem;
+            flex-direction: column;
+            justify-content: center;
+            animation: fadeIn 0.35s ease;
+        }
+
+        .slide.active { display: flex; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .slide--cover {
+            background: linear-gradient(135deg, #0f2744 0%, #0b1220 60%);
+            text-align: center;
+            align-items: center;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(34, 197, 94, 0.15);
+            color: #22c55e;
+            padding: 0.4rem 1rem;
+            border-radius: 100px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        h1 {
+            font-family: 'Fraunces', Georgia, serif;
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            color: #22c55e;
+            margin-bottom: 0.75rem;
+            line-height: 1.2;
+        }
+
+        h2 {
+            font-family: 'Fraunces', Georgia, serif;
+            font-size: clamp(1.4rem, 3vw, 2rem);
+            color: #22c55e;
+            margin-bottom: 1.25rem;
+        }
+
+        .subtitle { color: #94a3b8; font-size: 1.15rem; max-width: 600px; }
+
+        .presenter {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #1e293b;
+            border: 1px solid #334155;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            color: #86efac;
+        }
+
+        ul { list-style: none; margin-top: 0.5rem; }
+
+        li {
+            padding: 0.65rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: #cbd5e1;
+            font-size: 1.05rem;
+            border-bottom: 1px solid rgba(51, 65, 85, 0.5);
+        }
+
+        li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: #22c55e;
+            font-weight: bold;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .card {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 1.25rem;
+        }
+
+        .card h3 { color: #22c55e; font-size: 1rem; margin-bottom: 0.5rem; }
+
+        .card p, .card li { font-size: 0.95rem; color: #94a3b8; border: none; padding: 0.25rem 0; padding-left: 0; }
+        .card li::before { content: none; }
+
+        code {
+            background: #111827;
+            padding: 0.15rem 0.45rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            color: #86efac;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+            font-size: 0.95rem;
+        }
+
+        th {
+            background: #22c55e;
+            color: #0b1220;
+            padding: 0.65rem;
+            text-align: left;
+        }
+
+        td {
+            padding: 0.65rem;
+            border-bottom: 1px solid #334155;
+            color: #cbd5e1;
+        }
+
+        .demo-box {
+            background: #111827;
+            border: 1px solid #22c55e;
+            border-radius: 10px;
+            padding: 1rem 1.25rem;
+            margin-top: 1rem;
+            font-size: 0.95rem;
+            color: #86efac;
+        }
+
+        .nav {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 2rem;
+            display: flex;
+            gap: 0.5rem;
+            z-index: 10;
+        }
+
+        .nav button {
+            background: #22c55e;
+            color: #0b1220;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .nav button:hover { background: #16a34a; }
+
+        .counter {
+            position: fixed;
+            bottom: 1.5rem;
+            left: 2rem;
+            color: #64748b;
+            font-size: 0.85rem;
+        }
+
+        .students {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .student-tag {
+            background: #1e293b;
+            border: 1px solid #334155;
+            padding: 0.75rem 1.25rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .student-tag strong { display: block; color: #22c55e; margin-bottom: 0.25rem; }
+        .student-tag span { font-size: 0.85rem; color: #94a3b8; }
+
+        @media (max-width: 768px) {
+            .slide { padding: 2rem 1.5rem; }
+            .grid-2 { grid-template-columns: 1fr; }
+        }
+
+        @media print {
+            .slide { display: flex !important; page-break-after: always; height: auto; min-height: 100vh; }
+            .nav, .counter { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="deck" id="deck">
+
+    <!-- SLIDE 1 — PORTADA -->
+    <section class="slide slide--cover active">
+        <span class="badge">Presentación de avance</span>
+        <h1>Sistema SaaS de Facturación<br>para Supermercados</h1>
+        <p class="subtitle">Avance del backend — Laravel + MySQL (facturacion_db)</p>
+        <div class="students">
+            <div class="student-tag"><strong>Estudiante 1</strong><span>Introducción y análisis</span></div>
+            <div class="student-tag"><strong>Estudiante 2</strong><span>Auth y Clientes</span></div>
+            <div class="student-tag"><strong>Estudiante 3</strong><span>Ventas, Compras y Cierre</span></div>
+        </div>
+        <p style="margin-top:2rem;color:#64748b;font-size:0.9rem;">[Nombre Institución] — Junio 2026</p>
+    </section>
+
+    <!-- SLIDE 2 — ESTUDIANTE 1 -->
+    <section class="slide">
+        <div class="presenter">🎤 Estudiante 1 — Introducción</div>
+        <h2>¿Qué problema resolvemos?</h2>
+        <ul>
+            <li>Filas largas y lentitud en caja por sistemas desconectados</li>
+            <li>Errores de inventario: stock que no cuadra con las ventas</li>
+            <li>Facturas sin datos del cliente (CI, nombre completo)</li>
+            <li>Sin control de cierre de caja al final del turno</li>
+        </ul>
+        <div class="demo-box">
+            <strong>Solución:</strong> Backend en Laravel que unifica productos, clientes, ventas, compras y cierre de caja en una sola base de datos MySQL.
+        </div>
+    </section>
+
+    <!-- SLIDE 3 — ESTUDIANTE 1 -->
+    <section class="slide">
+        <div class="presenter">🎤 Estudiante 1 — Arquitectura backend</div>
+        <h2>Stack tecnológico</h2>
+        <div class="grid-2">
+            <div class="card">
+                <h3>Backend</h3>
+                <p>Laravel 13 · PHP 8.3 · Laragon</p>
+                <p style="margin-top:0.5rem;">Controladores + Query Builder</p>
+                <p>Rutas protegidas con middleware <code>auth</code></p>
+            </div>
+            <div class="card">
+                <h3>Base de datos</h3>
+                <p>MySQL — <code>facturacion_db</code></p>
+                <p style="margin-top:0.5rem;">12+ tablas relacionadas</p>
+                <p>Migraciones y seeders de Laravel</p>
+            </div>
+        </div>
+        <table style="margin-top:1.5rem;">
+            <tr><th>Módulo</th><th>Estado backend</th></tr>
+            <tr><td>Autenticación</td><td>✅ Implementado</td></tr>
+            <tr><td>Productos (CRUD)</td><td>✅ Implementado</td></tr>
+            <tr><td>Clientes (CRUD)</td><td>✅ Implementado</td></tr>
+            <tr><td>Ventas + Factura PDF</td><td>✅ Implementado</td></tr>
+            <tr><td>Compras + Stock</td><td>✅ Implementado</td></tr>
+            <tr><td>Cierre de caja</td><td>✅ Implementado</td></tr>
+        </table>
+    </section>
+
+    <!-- SLIDE 4 — ESTUDIANTE 2 -->
+    <section class="slide">
+        <div class="presenter">🎤 Estudiante 2 — Autenticación</div>
+        <h2>Login y Registro</h2>
+        <ul>
+            <li><code>AuthController</code> — login, registro y logout con sesiones Laravel</li>
+            <li>Rutas públicas: <code>/login</code> y <code>/register</code></li>
+            <li>Rutas internas protegidas con <code>middleware('auth')</code></li>
+            <li>Solo usuarios registrados pueden vender, comprar y cerrar caja</li>
+        </ul>
+        <div class="demo-box">
+            <strong>Demo en vivo:</strong> Abrir <code>http://facturacion.test/register</code> → crear cuenta → redirige al panel.<br>
+            Usuario de prueba: <code>admin@facturacion.com</code> / <code>password123</code>
+        </div>
+    </section>
+
+    <!-- SLIDE 5 — ESTUDIANTE 2 -->
+    <section class="slide">
+        <div class="presenter">🎤 Estudiante 2 — CRUD Clientes</div>
+        <h2>Gestión de Clientes</h2>
+        <div class="grid-2">
+            <div class="card">
+                <h3>Backend</h3>
+                <p><code>ClienteController</code></p>
+                <p>Rutas resource: index, create, store, edit, update, destroy</p>
+                <p>Validación de campos obligatorios</p>
+            </div>
+            <div class="card">
+                <h3>Tabla <code>clientes</code></h3>
+                <p>nombre, nit_ci (CI/NIT)</p>
+                <p>telefono, direccion</p>
+                <p>Relación: 1 cliente → N ventas</p>
+            </div>
+        </div>
+        <div class="demo-box">
+            <strong>Demo:</strong> <code>/clientes</code> → crear cliente con CI → usarlo en ventas o factura PDF.
+        </div>
+    </section>
+
+    <!-- SLIDE 6 — ESTUDIANTE 2 -->
+    <section class="slide">
+        <div class="presenter">🎤 Estudiante 2 — CRUD Productos</div>
+        <h2>Gestión de Productos</h2>
+        <ul>
+            <li><code>ProductoController</code> — CRUD completo ya funcional</li>
+            <li>Campos: código, nombre, precio compra/venta, stock, categoría, proveedor</li>
+            <li>Relaciones FK con <code>categorias</code>, <code>marcas</code> y <code>proveedors</code></li>
+            <li>El stock se actualiza automáticamente al vender o comprar</li>
+        </ul>
+        <div class="demo-box">
+            <strong>Demo:</strong> <code>/productos</code> → agregar producto → verificar en Heidi que se guardó en <code>facturacion_db</code>.
+        </div>
+    </section>
+
+    <!-- SLIDE 7 — ESTUDIANTE 3 -->
+    <section class="slide">
+        <div class="presenter">🎤 Estudiante 3 — Ventas y Facturación</div>
+        <h2>Módulo de Ventas (POS)</h2>
+        <ul>
+            <li><code>VentaController@store</code> — transacción DB con rollback si falla stock</li>
+            <li>Guarda cabecera en <code>ventas</code> y detalle en <code>detalle_ventas</code></li>
+            <li>Crea o actualiza cliente por CI/NIT automáticamente</li>
+            <li>Descuenta stock de <code>productos</code> al confirmar</li>
+            <li><code>FacturaController</code> genera PDF con DomPDF: CI, nombre, fecha, productos</li>
+        </ul>
+        <div class="demo-box">
+            <strong>Demo:</strong> <code>/ventas</code> → ingresar CI y nombre → agregar productos → Finalizar → descarga factura PDF.
+        </div>
+    </section>
+
+    <!-- SLIDE 8 — ESTUDIANTE 3 -->
+    <section class="slide">
+        <div class="presenter">🎤 Estudiante 3 — Compras</div>
+        <h2>Módulo de Compras a Proveedores</h2>
+        <div class="grid-2">
+            <div class="card">
+                <h3>Backend</h3>
+                <p><code>CompraController</code></p>
+                <p>Guarda en <code>compras</code> + <code>detalle_compras</code></p>
+                <p>Transacción DB para integridad</p>
+            </div>
+            <div class="card">
+                <h3>Efecto en inventario</h3>
+                <p>Al registrar compra → <code>stock++</code> en cada producto</p>
+                <p>Historial visible en <code>/compras</code></p>
+            </div>
+        </div>
+        <div class="demo-box">
+            <strong>Demo:</strong> <code>/compras/create</code> → seleccionar proveedor → agregar productos → ver stock actualizado.
+        </div>
+    </section>
+
+    <!-- SLIDE 9 — ESTUDIANTE 3 -->
+    <section class="slide">
+        <div class="presenter">🎤 Estudiante 3 — Cierre de Caja</div>
+        <h2>Dashboard y Cierre de Caja</h2>
+        <ul>
+            <li><code>DashboardController</code> — métricas del día sin cerrar</li>
+            <li>Desglose por método de pago: Efectivo, QR, Tarjeta</li>
+            <li>Nueva tabla <code>cierres_caja</code> + columna <code>cierre_caja_id</code> en ventas</li>
+            <li>Al cerrar: archiva ventas del día y reinicia contadores para el próximo turno</li>
+        </ul>
+        <div class="demo-box">
+            <strong>Demo:</strong> Hacer 1-2 ventas → <code>/dashboard</code> → "Cerrar caja y depositar" → ver historial de cierres.
+        </div>
+    </section>
+
+    <!-- SLIDE 10 — CIERRE -->
+    <section class="slide slide--cover">
+        <span class="badge">Conclusión</span>
+        <h2>Avance del backend</h2>
+        <p class="subtitle" style="margin:0 auto 1.5rem;">
+            El backend cubre los requerimientos del análisis: autenticación, CRUD de entidades,
+            ventas con factura electrónica, compras con control de stock y cierre de caja diario.
+        </p>
+        <ul style="max-width:520px;margin:0 auto;text-align:left;">
+            <li>Base de datos relacional en MySQL (Heidi + migraciones Laravel)</li>
+            <li>Rutas protegidas y validación de datos en servidor</li>
+            <li>Transacciones DB en operaciones críticas (ventas y compras)</li>
+        </ul>
+        <p style="margin-top:2rem;color:#64748b;">¿Preguntas?</p>
+        <p style="margin-top:1rem;font-size:0.85rem;color:#475569;">Repositorio: [URL GitHub] · Demo: http://facturacion.test</p>
+    </section>
+
+</div>
+
+<div class="counter" id="counter">1 / 10</div>
+<nav class="nav">
+    <button type="button" id="prev">← Anterior</button>
+    <button type="button" id="next">Siguiente →</button>
+</nav>
+
+<script>
+(function () {
+    const slides = document.querySelectorAll('.slide');
+    const counter = document.getElementById('counter');
+    let current = 0;
+
+    function show(n) {
+        slides[current].classList.remove('active');
+        current = (n + slides.length) % slides.length;
+        slides[current].classList.add('active');
+        counter.textContent = (current + 1) + ' / ' + slides.length;
+    }
+
+    document.getElementById('prev').addEventListener('click', () => show(current - 1));
+    document.getElementById('next').addEventListener('click', () => show(current + 1));
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); show(current + 1); }
+        if (e.key === 'ArrowLeft') show(current - 1);
+    });
+})();
+</script>
+
+</body>
+</html>
